@@ -1,0 +1,32 @@
+/* Asizor section on WooCommerce > Settings > Tax: WordPress admin styles, plus the steps and the small mark. */
+.asizor-steps { display: flex; margin: 12px 0 16px; padding: 0; list-style: none; border: 1px solid #c3c4c7; background: #fff; max-width: 720px; }
+.asizor-steps li { flex: 1; margin: 0; padding: 10px 12px; border-right: 1px solid #c3c4c7; color: #646970; }
+.asizor-steps li:last-child { border-right: 0; }
+.asizor-steps li.on { color: #1d2327; font-weight: 600; box-shadow: inset 0 -3px 0 #2271b1; }
+.asizor-steps li.done { color: #00a32a; }
+.asizor-connect { max-width: 720px; }
+.asizor-connect .inside { padding: 20px 24px; }
+.asizor-connect h2 { font-size: 20px; font-weight: 400; margin: 0 0 8px; padding: 0; }
+.asizor-mark { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; background: linear-gradient(135deg, #7c5cff, #22d3ee); }
+.asizor-status { font-weight: 600; }
+.asizor-address label { margin-right: 4px; }
+.asizor-address input, .asizor-address select { margin: 0 12px 6px 0; }
+/* WooCommerce sizes form-table fields at 400px, which wraps each label away from its field. */
+.woocommerce table.form-table .asizor-address input[type="text"], .woocommerce table.form-table .asizor-address select { width: auto; min-width: 0; max-width: 16em; }
+.asizor-states { min-width: 360px; }
+.asizor-map { max-width: 720px; margin-bottom: 12px; }
+.asizor-cats summary { cursor: pointer; margin: 8px 0; }
+.asizor-test-result { max-width: 720px; }
+.asizor-test-result .asizor-total td { font-weight: 600; border-top: 1px solid #c3c4c7; }
+/* Dashboard widget (sketch 045 C + B bars) and notices. Status is glyph + word, never colour alone. */
+.asizor-widget p { margin: 4px 0; }
+.asizor-quiet { color: #1d2327; }
+.asizor-callout { border-left: 4px solid #dba617; background: #fcf9e8; padding: 8px 10px; margin: 0 0 10px; }
+.asizor-callout.asizor-over { border-left-color: #d63638; background: #fcf0f1; }
+.asizor-callout-head { font-weight: 600; }
+.asizor-st-close { color: #996800; }
+.asizor-st-over { color: #d63638; }
+.asizor-bar { display: block; width: 100%; height: 8px; margin: 4px 0; }
+.asizor-source, .asizor-basis, .asizor-disclosure, .asizor-disclaimer, .asizor-unknown { color: #646970; }
+.asizor-disclosure { font-size: 12px; }
+.asizor-widget-foot { margin-top: 10px; }

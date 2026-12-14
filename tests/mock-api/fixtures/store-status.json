@@ -1,0 +1,86 @@
+{
+  "plan": {
+    "label": "Store Free",
+    "key": "store_free",
+    "meter_unit": "orders",
+    "overage": false
+  },
+  "orders": {
+    "used": 1,
+    "quota": 100,
+    "resets_on": "2027-01-01"
+  },
+  "organization": {
+    "id": "o_f4e63f0594dd",
+    "name": "Test Org"
+  },
+  "calculation": {
+    "state": "ok",
+    "upgrade_url": null
+  },
+  "backfill": null,
+  "storage": {
+    "state": "ok",
+    "stored": 1,
+    "ceiling": 4800,
+    "allowance": 2400
+  },
+  "environment": "production",
+  "disclaimer": "Informational only; verify with your tax professional.",
+  "collecting_states": [
+    "CO"
+  ],
+  "filing_disclosure": "Asizor may earn a referral fee if you sign up through some links on this page. Today none of these links pay us. We list them because they are the options we'd look at, not because we are paid.",
+  "nexus": {
+    "states": [
+      {
+        "notify": true,
+        "reason": null,
+        "status": "approaching",
+        "state": "CO",
+        "sales": {
+          "percent": 85.0,
+          "threshold": 100000.00,
+          "measured": 85000.00
+        },
+        "transactions": null,
+        "window": {
+          "to": "2026-12-31",
+          "from": "2026-01-01"
+        },
+        "local_only": false,
+        "percent": 85.0,
+        "rule": {
+          "state": "CO",
+          "period": "current_or_prior_calendar_year",
+          "source": {
+            "quote": "wmf quote",
+            "url": "https://example.com/wmf/co-nexus",
+            "fetched_at": "2026-12-02T09:00:12Z",
+            "marketplace_quote": null,
+            "marketplace_url": null
+          },
+          "effective_from": "2019-06-01",
+          "effective_to": null,
+          "local_only": false,
+          "effective_from_stated": true,
+          "logic": "sales_only",
+          "sales_threshold": 100000.00,
+          "sales_comparison": "gte",
+          "measure_basis": "retail",
+          "marketplace_facilitated_excluded": true,
+          "quarter_anchor_month": null,
+          "registration_deadline_days": null,
+          "registration_deadline_text": null,
+          "transaction_comparison": null,
+          "transaction_threshold": null
+        }
+      }
+    ],
+    "as_of": "2026-12-13",
+    "note": null,
+    "data_from": "2026-12-13"
+  },
+  "connected_site": "wmf-shop.example",
+  "filing_url": "http://localhost:4002/filing"
+}

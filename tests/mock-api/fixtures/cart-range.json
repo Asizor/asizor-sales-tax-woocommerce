@@ -1,0 +1,251 @@
+{
+  "lines": [
+    {
+      "id": "li_1",
+      "components": [
+        {
+          "name": "Colorado",
+          "type": "state",
+          "tax": 2.90,
+          "rate": 0.029000,
+          "jurisdiction_id": "wmf-co-state-s",
+          "taxable_amount": 100.00,
+          "uncertain": false
+        },
+        {
+          "name": "El Paso County",
+          "type": "county",
+          "tax": 1.23,
+          "rate": 0.012300,
+          "jurisdiction_id": "wmf-co-elpaso",
+          "taxable_amount": 100.00,
+          "uncertain": false
+        },
+        {
+          "name": "Colorado Springs",
+          "type": "city",
+          "tax": 3.07,
+          "rate": 0.030700,
+          "jurisdiction_id": "wmf-co-springs",
+          "taxable_amount": 100.00,
+          "uncertain": false
+        },
+        {
+          "name": "Pikes Peak Rural Transportation Authority",
+          "type": "special",
+          "tax": 1.00,
+          "rate": 0.010000,
+          "jurisdiction_id": "wmf-co-pprta",
+          "taxable_amount": 100.00,
+          "uncertain": true
+        }
+      ],
+      "tax": 8.20,
+      "amount": 100.00,
+      "taxable_amount": 100.00,
+      "tax_range": {
+        "max": 8.20,
+        "min": 7.20
+      }
+    },
+    {
+      "id": "li_2",
+      "components": [
+        {
+          "name": "Colorado",
+          "type": "state",
+          "tax": 1.45,
+          "rate": 0.029000,
+          "jurisdiction_id": "wmf-co-state-s",
+          "taxable_amount": 50.00,
+          "uncertain": false
+        },
+        {
+          "name": "El Paso County",
+          "type": "county",
+          "tax": 0.62,
+          "rate": 0.012300,
+          "jurisdiction_id": "wmf-co-elpaso",
+          "taxable_amount": 50.00,
+          "uncertain": false
+        },
+        {
+          "name": "Colorado Springs",
+          "type": "city",
+          "tax": 1.54,
+          "rate": 0.030700,
+          "jurisdiction_id": "wmf-co-springs",
+          "taxable_amount": 50.00,
+          "uncertain": false
+        },
+        {
+          "name": "Pikes Peak Rural Transportation Authority",
+          "type": "special",
+          "tax": 0.49,
+          "rate": 0.010000,
+          "jurisdiction_id": "wmf-co-pprta",
+          "taxable_amount": 50.00,
+          "uncertain": true
+        }
+      ],
+      "tax": 4.10,
+      "amount": 50.00,
+      "taxable_amount": 50.00,
+      "tax_range": {
+        "max": 4.10,
+        "min": 3.60
+      }
+    }
+  ],
+  "provenance": [
+    {
+      "source": {
+        "version": "wmf-test",
+        "url": "https://example.com/wmf",
+        "effective_from": "2020-01-01",
+        "effective_to": null,
+        "freshness": null,
+        "verification": {
+          "status": "verified",
+          "last_verified_at": null
+        }
+      },
+      "jurisdiction_id": "wmf-co-state-s"
+    },
+    {
+      "source": {
+        "version": "wmf-test",
+        "url": "https://example.com/wmf",
+        "effective_from": "2020-01-01",
+        "effective_to": null,
+        "freshness": null,
+        "verification": {
+          "status": "verified",
+          "last_verified_at": null
+        }
+      },
+      "jurisdiction_id": "wmf-co-elpaso"
+    },
+    {
+      "source": {
+        "version": "wmf-test",
+        "url": "https://example.com/wmf",
+        "effective_from": "2020-01-01",
+        "effective_to": null,
+        "freshness": null,
+        "verification": {
+          "status": "verified",
+          "last_verified_at": null
+        }
+      },
+      "jurisdiction_id": "wmf-co-springs"
+    },
+    {
+      "source": {
+        "version": "wmf-test",
+        "url": "https://example.com/wmf",
+        "effective_from": "2020-01-01",
+        "effective_to": null,
+        "freshness": null,
+        "verification": {
+          "status": "verified",
+          "last_verified_at": null
+        }
+      },
+      "jurisdiction_id": "wmf-co-pprta"
+    }
+  ],
+  "unresolved": [
+    {
+      "reason": "address_may_be_in_district",
+      "type": "special",
+      "jurisdiction_id": "wmf-co-pprta"
+    }
+  ],
+  "environment": "production",
+  "jurisdictions": [
+    {
+      "id": "wmf-co-state-s",
+      "name": "Colorado",
+      "state": "CO",
+      "level": "state",
+      "fips": "wmf08s"
+    },
+    {
+      "id": "wmf-co-elpaso",
+      "name": "El Paso County",
+      "state": "CO",
+      "level": "county",
+      "fips": "wmf08041"
+    },
+    {
+      "id": "wmf-co-springs",
+      "name": "Colorado Springs",
+      "state": "CO",
+      "level": "city",
+      "fips": "wmf0816000"
+    },
+    {
+      "id": "wmf-co-pprta",
+      "name": "Pikes Peak Rural Transportation Authority",
+      "state": "CO",
+      "level": "special",
+      "fips": "wmf08pprta"
+    }
+  ],
+  "notes": [],
+  "disclaimer": "Informational only; verify with your tax professional.",
+  "collecting": true,
+  "shipping": {
+    "components": [
+      {
+        "name": "Colorado",
+        "type": "state",
+        "tax": 0.00,
+        "rate": 0.029000,
+        "jurisdiction_id": "wmf-co-state-s",
+        "taxable_amount": 0.00,
+        "uncertain": false
+      },
+      {
+        "name": "El Paso County",
+        "type": "county",
+        "tax": 0.00,
+        "rate": 0.012300,
+        "jurisdiction_id": "wmf-co-elpaso",
+        "taxable_amount": 0.00,
+        "uncertain": false
+      },
+      {
+        "name": "Colorado Springs",
+        "type": "city",
+        "tax": 0.00,
+        "rate": 0.030700,
+        "jurisdiction_id": "wmf-co-springs",
+        "taxable_amount": 0.00,
+        "uncertain": false
+      },
+      {
+        "name": "Pikes Peak Rural Transportation Authority",
+        "type": "special",
+        "tax": 0.00,
+        "rate": 0.010000,
+        "jurisdiction_id": "wmf-co-pprta",
+        "taxable_amount": 0.00,
+        "uncertain": true
+      }
+    ],
+    "tax": 0.00,
+    "amount": 10.00,
+    "taxable_amount": 0.00,
+    "tax_range": null
+  },
+  "totals": {
+    "tax": 12.30,
+    "taxable_amount": 150.00,
+    "tax_range": {
+      "max": 12.30,
+      "min": 10.80
+    }
+  }
+}

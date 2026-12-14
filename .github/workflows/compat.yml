@@ -1,0 +1,178 @@
+# Compatibility suite: keeps a WordPress or WooCommerce update from silently breaking checkout tax.
+#
+# Pull requests, tags and release.yml (workflow_call): latest WordPress + latest WooCommerce, PHP 8.3,
+# HPOS on: PHPCS, unit tests, the integration suite (WordPress test suite in wp-env), Plugin Check and the
+# Playwright end-to-end suite against the mock Asizor API.
+# Nightly (and manual runs): WordPress {current, previous, beta/RC} x WooCommerce {current, previous minor,
+# beta/RC} x PHP {7.4, 8.3, 8.5} x HPOS {on, off}, integration + end to end. A failing nightly opens or
+# updates one issue titled "Compatibility suite failing".
+#
+# Versions are resolved at job start from api.wordpress.org (tests/bin/resolve-versions.mjs), never typed
+# here; a beta/RC that does not exist is skipped. GitHub-hosted runners only; actions pinned to SHAs.
+name: Compatibility
+
+on:
+  pull_request:
+  push:
+    tags: ["v*"]
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+  # release.yml runs this first; its calling job grants contents: read and issues: write, no more.
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  resolve:
+    name: Resolve versions
+    runs-on: ubuntu-latest
+    outputs:
+      cells: ${{ steps.cells.outputs.cells }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - name: Resolve WordPress and WooCommerce versions
+        id: cells
+        env:
+          NIGHTLY: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+        run: |
+          node tests/bin/resolve-versions.mjs
+          echo "cells=$(node tests/bin/resolve-versions.mjs --cells "$([ "$NIGHTLY" = true ] && echo nightly || echo pr)")" >> "$GITHUB_OUTPUT"
+
+  suite:
+    name: ${{ matrix.cell.label }} php-${{ matrix.cell.php }} hpos-${{ matrix.cell.hpos }}
+    needs: resolve
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        cell: ${{ fromJSON(needs.resolve.outputs.cells) }}
+    env:
+      WP_BASE_URL: http://localhost:8889
+      MOCK_API_URL: http://127.0.0.1:8787
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: "8.3"
+          tools: composer:v2
+          coverage: none
+      - name: Composer install
+        run: composer install --no-interaction --no-progress
+      - name: PHPCS
+        if: matrix.cell.plugin_check
+        run: composer lint
+      - name: Unit tests
+        if: matrix.cell.plugin_check
+        run: composer test:unit
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          cache: npm
+      - name: npm ci
+        run: npm ci
+
+      - name: Pin WordPress, WooCommerce and PHP for this cell
+        env:
+          WP_ZIP: ${{ matrix.cell.wp_zip }}
+          WOO_ZIP: ${{ matrix.cell.woo_zip }}
+          PHP_VERSION: ${{ matrix.cell.php }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            fs.writeFileSync(".wp-env.override.json", JSON.stringify({
+              core: process.env.WP_ZIP,
+              phpVersion: process.env.PHP_VERSION,
+              plugins: [process.env.WOO_ZIP, "."],
+            }, null, 2));
+          '
+          cat .wp-env.override.json
+
+      - name: Start WordPress (wp-env)
+        run: npx wp-env start
+
+      - name: Order storage (HPOS ${{ matrix.cell.hpos }})
+        env:
+          HPOS: ${{ matrix.cell.hpos == 'on' && 'yes' || 'no' }}
+        run: |
+          for env in cli tests-cli; do
+            npx wp-env run "$env" wp option update woocommerce_custom_orders_table_enabled "$HPOS"
+            npx wp-env run "$env" wp option update woocommerce_custom_orders_table_data_sync_enabled no
+          done
+
+      # Each integration test also runs itself with HPOS on and off.
+      - name: Integration tests (WordPress test suite)
+        run: npm run test:integration
+
+      - name: Plugin Check
+        if: matrix.cell.plugin_check
+        run: |
+          npx wp-env run cli wp plugin install plugin-check --activate
+          npx wp-env run cli wp plugin check asizor-sales-tax \
+            --exclude-directories=tests,vendor,node_modules,test-results,.github \
+            --exclude-files=.wp-env.json,.wp-env.override.json,playwright.config.ts
+
+      - name: Start the mock Asizor API and point the tests site at it
+        run: |
+          nohup node tests/mock-api/server.mjs > mock-api.log 2>&1 &
+          for _ in $(seq 1 20); do curl -fs "$MOCK_API_URL/__calls" > /dev/null && break; sleep 1; done
+          # The WordPress container reaches the runner through its Docker network gateway.
+          container=$(docker ps --filter name=tests-wordpress --format '{{.ID}}' | head -1)
+          gateway=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.Gateway}}{{end}}' "$container")
+          npx wp-env run tests-cli wp option update asizor_test_api_base "http://${gateway}:8787"
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: End-to-end tests
+        run: npx playwright test
+
+      - name: Upload test results
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: results-${{ matrix.cell.label }}-php${{ matrix.cell.php }}-hpos-${{ matrix.cell.hpos }}
+          path: |
+            test-results/
+            mock-api.log
+          retention-days: 7
+
+  report:
+    name: Report nightly failure
+    needs: suite
+    if: failure() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_ID: ${{ github.run_id }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Open or update the "Compatibility suite failing" issue
+        run: |
+          # The run's jobs, read from the public API: asking for actions: read here would exceed what
+          # release.yml grants a called workflow.
+          failed=$(curl -fsS "https://api.github.com/repos/$GH_REPO/actions/runs/$RUN_ID/jobs?per_page=100" |
+            jq -r '.jobs[] | select(.conclusion == "failure") | "- " + .name')
+          body=$(printf 'Nightly compatibility run failed: %s\n\nFailing cells:\n%s\n' "$RUN_URL" "$failed")
+          title="Compatibility suite failing"
+          number=$(gh issue list --state open --search "\"$title\" in:title" --json number,title \
+            --jq ".[] | select(.title == \"$title\") | .number" | head -1)
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi

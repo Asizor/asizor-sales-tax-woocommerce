@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!--
+	Integration suite: the WordPress test suite with WooCommerce and this plugin loaded.
+	Runs only inside the wp-env tests-cli container, where WP_TESTS_DIR points at the WordPress test
+	library (see "test:integration" in package.json). Kept apart from phpunit.xml.dist because PHPUnit 9
+	has one bootstrap per configuration and the unit suite stubs WordPress.
+-->
+<phpunit
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+	bootstrap="tests/integration/bootstrap.php"
+	colors="true"
+	failOnRisky="true"
+	failOnWarning="true"
+>
+	<testsuites>
+		<testsuite name="integration">
+			<directory suffix="Test.php">tests/integration</directory>
+		</testsuite>
+	</testsuites>
+</phpunit>

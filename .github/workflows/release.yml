@@ -1,0 +1,49 @@
+name: Release to wordpress.org
+
+# A vX.Y.Z tag publishes the plugin to the wordpress.org plugin directory (SVN trunk, tags/X.Y.Z and the
+# directory images from .wordpress-org/ into assets/). .distignore decides what reaches trunk.
+#
+# The compatibility suite runs first; a red suite never publishes. The SVN credentials live only in the
+# wordpress-org environment (SVN_USERNAME / SVN_PASSWORD), which can require a reviewer.
+#
+# The plugin has no runtime Composer dependencies (composer.json requires only PHP), so nothing is
+# built before the deploy. Add `composer install --no-dev --optimize-autoloader` here if that changes.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wordpress-org-release
+  cancel-in-progress: false
+
+jobs:
+  compat:
+    uses: ./.github/workflows/compat.yml
+    # The suite's nightly report job asks for issues: write; a called workflow can't exceed its caller.
+    permissions:
+      contents: read
+      issues: write
+
+  publish:
+    needs: compat
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: wordpress-org
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Publish to wordpress.org
+        uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2 # 2.3.0
+        with:
+          generate-zip: true
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          # The wordpress.org slug. If the plugin review assigns a different one, change it here.
+          SLUG: asizor-sales-tax

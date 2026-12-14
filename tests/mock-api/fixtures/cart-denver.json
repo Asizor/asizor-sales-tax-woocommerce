@@ -1,0 +1,236 @@
+{
+  "lines": [
+    {
+      "id": "li_1",
+      "components": [
+        {
+          "name": "Colorado",
+          "type": "state",
+          "tax": 2.90,
+          "rate": 0.029000,
+          "jurisdiction_id": "wmf-co-state-d",
+          "taxable_amount": 100.00,
+          "uncertain": false
+        },
+        {
+          "name": "Denver",
+          "type": "city",
+          "tax": 4.81,
+          "rate": 0.048100,
+          "jurisdiction_id": "wmf-co-denver",
+          "taxable_amount": 100.00,
+          "uncertain": false
+        },
+        {
+          "name": "Regional Transportation District",
+          "type": "special",
+          "tax": 1.00,
+          "rate": 0.010000,
+          "jurisdiction_id": "wmf-co-rtd",
+          "taxable_amount": 100.00,
+          "uncertain": false
+        },
+        {
+          "name": "Scientific and Cultural Facilities District",
+          "type": "special",
+          "tax": 0.10,
+          "rate": 0.001000,
+          "jurisdiction_id": "wmf-co-scfd",
+          "taxable_amount": 100.00,
+          "uncertain": false
+        }
+      ],
+      "tax": 8.81,
+      "amount": 100.00,
+      "taxable_amount": 100.00,
+      "tax_range": null
+    },
+    {
+      "id": "li_2",
+      "components": [
+        {
+          "name": "Colorado",
+          "type": "state",
+          "tax": 1.45,
+          "rate": 0.029000,
+          "jurisdiction_id": "wmf-co-state-d",
+          "taxable_amount": 50.00,
+          "uncertain": false
+        },
+        {
+          "name": "Denver",
+          "type": "city",
+          "tax": 2.41,
+          "rate": 0.048100,
+          "jurisdiction_id": "wmf-co-denver",
+          "taxable_amount": 50.00,
+          "uncertain": false
+        },
+        {
+          "name": "Regional Transportation District",
+          "type": "special",
+          "tax": 0.50,
+          "rate": 0.010000,
+          "jurisdiction_id": "wmf-co-rtd",
+          "taxable_amount": 50.00,
+          "uncertain": false
+        },
+        {
+          "name": "Scientific and Cultural Facilities District",
+          "type": "special",
+          "tax": 0.05,
+          "rate": 0.001000,
+          "jurisdiction_id": "wmf-co-scfd",
+          "taxable_amount": 50.00,
+          "uncertain": false
+        }
+      ],
+      "tax": 4.41,
+      "amount": 50.00,
+      "taxable_amount": 50.00,
+      "tax_range": null
+    }
+  ],
+  "provenance": [
+    {
+      "source": {
+        "version": "wmf-test",
+        "url": "https://example.com/wmf",
+        "effective_from": "2020-01-01",
+        "effective_to": null,
+        "freshness": null,
+        "verification": {
+          "status": "verified",
+          "last_verified_at": null
+        }
+      },
+      "jurisdiction_id": "wmf-co-state-d"
+    },
+    {
+      "source": {
+        "version": "wmf-test",
+        "url": "https://example.com/wmf",
+        "effective_from": "2020-01-01",
+        "effective_to": null,
+        "freshness": null,
+        "verification": {
+          "status": "verified",
+          "last_verified_at": null
+        }
+      },
+      "jurisdiction_id": "wmf-co-denver"
+    },
+    {
+      "source": {
+        "version": "wmf-test",
+        "url": "https://example.com/wmf",
+        "effective_from": "2020-01-01",
+        "effective_to": null,
+        "freshness": null,
+        "verification": {
+          "status": "verified",
+          "last_verified_at": null
+        }
+      },
+      "jurisdiction_id": "wmf-co-rtd"
+    },
+    {
+      "source": {
+        "version": "wmf-test",
+        "url": "https://example.com/wmf",
+        "effective_from": "2020-01-01",
+        "effective_to": null,
+        "freshness": null,
+        "verification": {
+          "status": "verified",
+          "last_verified_at": null
+        }
+      },
+      "jurisdiction_id": "wmf-co-scfd"
+    }
+  ],
+  "unresolved": [],
+  "environment": "production",
+  "jurisdictions": [
+    {
+      "id": "wmf-co-state-d",
+      "name": "Colorado",
+      "state": "CO",
+      "level": "state",
+      "fips": "wmf08d"
+    },
+    {
+      "id": "wmf-co-denver",
+      "name": "Denver",
+      "state": "CO",
+      "level": "city",
+      "fips": "wmf0820000"
+    },
+    {
+      "id": "wmf-co-rtd",
+      "name": "Regional Transportation District",
+      "state": "CO",
+      "level": "special",
+      "fips": "wmf08rtd"
+    },
+    {
+      "id": "wmf-co-scfd",
+      "name": "Scientific and Cultural Facilities District",
+      "state": "CO",
+      "level": "special",
+      "fips": "wmf08scfd"
+    }
+  ],
+  "notes": [],
+  "disclaimer": "Informational only; verify with your tax professional.",
+  "collecting": true,
+  "shipping": {
+    "components": [
+      {
+        "name": "Colorado",
+        "type": "state",
+        "tax": 0.00,
+        "rate": 0.029000,
+        "jurisdiction_id": "wmf-co-state-d",
+        "taxable_amount": 0.00,
+        "uncertain": false
+      },
+      {
+        "name": "Denver",
+        "type": "city",
+        "tax": 0.00,
+        "rate": 0.048100,
+        "jurisdiction_id": "wmf-co-denver",
+        "taxable_amount": 0.00,
+        "uncertain": false
+      },
+      {
+        "name": "Regional Transportation District",
+        "type": "special",
+        "tax": 0.00,
+        "rate": 0.010000,
+        "jurisdiction_id": "wmf-co-rtd",
+        "taxable_amount": 0.00,
+        "uncertain": false
+      },
+      {
+        "name": "Scientific and Cultural Facilities District",
+        "type": "special",
+        "tax": 0.00,
+        "rate": 0.001000,
+        "jurisdiction_id": "wmf-co-scfd",
+        "taxable_amount": 0.00,
+        "uncertain": false
+      }
+    ],
+    "tax": 0.00,
+    "amount": 10.00,
+    "taxable_amount": 0.00,
+    "tax_range": null
+  },
+  "totals": {
+    "tax": 13.22,
+    "taxable_amount": 150.00,
+    "tax_range": null
+  }
+}

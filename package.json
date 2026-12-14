@@ -1,0 +1,25 @@
+{
+  "name": "asizor-sales-tax",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Asizor Sales Tax for WooCommerce: development tooling.",
+  "license": "GPL-2.0-or-later",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "env:start": "wp-env start",
+    "spike": "wp-playground-cli run-blueprint --blueprint=tests/spike/blueprint.json --mount=.:/wordpress/wp-content/plugins/asizor-sales-tax && cat test-results/spike.log",
+    "mock-api": "node tests/mock-api/server.mjs",
+    "versions": "node tests/bin/resolve-versions.mjs",
+    "test:e2e": "playwright test",
+    "test:integration": "wp-env run tests-cli --env-cwd=wp-content/plugins/asizor-sales-tax vendor/bin/phpunit -c phpunit-integration.xml.dist",
+    "playground": "wp-playground-cli server --port=8889 --mount=.:/wordpress/wp-content/plugins/asizor-sales-tax --mount=./tests/mu-plugins/asizor-test-config.php:/wordpress/wp-content/mu-plugins/asizor-test-config.php --blueprint=tests/e2e/playground-blueprint.json --login"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@wordpress/e2e-test-utils-playwright": "3.4.0",
+    "@wordpress/env": "12.3.0",
+    "@wp-playground/cli": "3.1.68"
+  }
+}
