@@ -26,8 +26,8 @@ final class Asizor_CLI {
 	 * default: 200
 	 * ---
 	 *
-	 * [--url=<base>]
-	 * : API base URL (without /v1). Used with --api-key.
+	 * [--api-url=<base>]
+	 * : API base URL (without /v1). Used with --api-key. (Not --url: that is WP-CLI's global site URL.)
 	 *
 	 * [--api-key=<key>]
 	 * : Send this API key instead of the store connection, to measure an API without connecting.
@@ -42,13 +42,13 @@ final class Asizor_CLI {
 	public function latency( $args, $assoc_args ) {
 		$n   = isset( $assoc_args['n'] ) ? max( 1, (int) $assoc_args['n'] ) : 200;
 		$key = isset( $assoc_args['api-key'] ) ? (string) $assoc_args['api-key'] : '';
-		if ( '' !== $key && empty( $assoc_args['url'] ) ) {
-			WP_CLI::error( '--api-key needs --url.' );
+		if ( '' !== $key && empty( $assoc_args['api-url'] ) ) {
+			WP_CLI::error( '--api-key needs --api-url.' );
 		}
 		if ( '' === $key && 'connected' !== Asizor_Connection::state() ) {
-			WP_CLI::error( 'Connect the store first, or pass --url and --api-key.' );
+			WP_CLI::error( 'Connect the store first, or pass --api-url and --api-key.' );
 		}
-		$base   = '' !== $key ? untrailingslashit( (string) $assoc_args['url'] ) : '';
+		$base   = '' !== $key ? untrailingslashit( (string) $assoc_args['api-url'] ) : '';
 		$ms     = array();
 		$errors = 0;
 		for ( $i = 0; $i < $n; $i++ ) {

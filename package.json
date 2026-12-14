@@ -1,6 +1,6 @@
 {
   "name": "asizor-sales-tax",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Asizor Sales Tax for WooCommerce: development tooling.",
   "license": "GPL-2.0-or-later",

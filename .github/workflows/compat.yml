@@ -57,10 +57,16 @@ jobs:
     env:
       WP_BASE_URL: http://localhost:8889
       MOCK_API_URL: http://127.0.0.1:8787
+    # wp-env mounts the plugin under its folder name; the integration tests and Plugin Check address
+    # wp-content/plugins/asizor-sales-tax, so the checkout must use that name, not the repo's.
+    defaults:
+      run:
+        working-directory: asizor-sales-tax
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          path: asizor-sales-tax
 
       - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
@@ -80,6 +86,7 @@ jobs:
         with:
           node-version: "22"
           cache: npm
+          cache-dependency-path: asizor-sales-tax/package-lock.json
       - name: npm ci
         run: npm ci
 
@@ -144,8 +151,8 @@ jobs:
         with:
           name: results-${{ matrix.cell.label }}-php${{ matrix.cell.php }}-hpos-${{ matrix.cell.hpos }}
           path: |
-            test-results/
-            mock-api.log
+            asizor-sales-tax/test-results/
+            asizor-sales-tax/mock-api.log
           retention-days: 7
 
   report:

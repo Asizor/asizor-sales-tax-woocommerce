@@ -4,7 +4,7 @@ Tags: sales tax, woocommerce, tax, nexus, checkout
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -91,6 +91,9 @@ No. The plugin is free, and the Asizor service has a free plan of 100 orders a m
 3. A test order on the settings page, with the tax for each jurisdiction at the address (example data).
 
 == Changelog ==
+
+= 0.1.1 =
+* The `wp asizor latency` diagnostic takes `--api-url` (it clashed with WP-CLI's global `--url`).
 
 = 0.1.0 =
 * First release: real-time sales tax at checkout, order and refund recording, nexus tracking, dashboard widget.

@@ -3,7 +3,7 @@
  * Plugin Name:          Asizor Sales Tax for WooCommerce
  * Plugin URI:           https://asizor.com/woocommerce
  * Description:          Real-time US sales tax at checkout through the Asizor service, plus nexus tracking.
- * Version:              0.1.0
+ * Version:              0.1.1
  * Requires at least:    7.0
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
@@ -20,7 +20,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-defined( 'ASIZOR_ST_VERSION' ) || define( 'ASIZOR_ST_VERSION', '0.1.0' );
+defined( 'ASIZOR_ST_VERSION' ) || define( 'ASIZOR_ST_VERSION', '0.1.1' );
 defined( 'ASIZOR_ST_FILE' ) || define( 'ASIZOR_ST_FILE', __FILE__ );
 defined( 'ASIZOR_ST_DIR' ) || define( 'ASIZOR_ST_DIR', plugin_dir_path( __FILE__ ) );
 
