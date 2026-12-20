@@ -55,7 +55,9 @@ jobs:
       matrix:
         cell: ${{ fromJSON(needs.resolve.outputs.cells) }}
     env:
-      WP_BASE_URL: http://localhost:8889
+      # e2e runs on the development site (8888); the tests site (8889) belongs to the WordPress test suite,
+      # which reinstalls its database.
+      WP_BASE_URL: http://localhost:8888
       MOCK_API_URL: http://127.0.0.1:8787
     # wp-env mounts the plugin under its folder name; the integration tests and Plugin Check address
     # wp-content/plugins/asizor-sales-tax, so the checkout must use that name, not the repo's.
@@ -114,14 +116,15 @@ jobs:
           HPOS: ${{ matrix.cell.hpos == 'on' && 'yes' || 'no' }}
         run: |
           for env in cli tests-cli; do
+            # wp-env's own activation is not reliable on the tests site (seen inactive on PHP 8.x): activate here.
+            # A WooCommerce beta zip installs under a folder named after the zip, so find it by its main file.
+            woo=$(npx wp-env run "$env" bash -c 'cd wp-content/plugins && dirname */woocommerce.php | head -1' | tail -1 | tr -d '\r')
+            npx wp-env run "$env" wp plugin activate "$woo" asizor-sales-tax
             npx wp-env run "$env" wp option update woocommerce_custom_orders_table_enabled "$HPOS"
             npx wp-env run "$env" wp option update woocommerce_custom_orders_table_data_sync_enabled no
           done
 
       # Each integration test also runs itself with HPOS on and off.
-      - name: Integration tests (WordPress test suite)
-        run: npm run test:integration
-
       - name: Plugin Check
         if: matrix.cell.plugin_check
         run: |
@@ -130,20 +133,25 @@ jobs:
             --exclude-directories=tests,vendor,node_modules,test-results,.github \
             --exclude-files=.wp-env.json,.wp-env.override.json,playwright.config.ts
 
-      - name: Start the mock Asizor API and point the tests site at it
+      - name: Start the mock Asizor API and point the development site at it
         run: |
           nohup node tests/mock-api/server.mjs > mock-api.log 2>&1 &
           for _ in $(seq 1 20); do curl -fs "$MOCK_API_URL/__calls" > /dev/null && break; sleep 1; done
           # The WordPress container reaches the runner through its Docker network gateway.
-          container=$(docker ps --filter name=tests-wordpress --format '{{.ID}}' | head -1)
+          container=$(docker ps --format '{{.ID}} {{.Names}}' | awk '$2 ~ /-wordpress-1$/ && $2 !~ /tests-wordpress/ {print $1; exit}')
           gateway=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.Gateway}}{{end}}' "$container")
-          npx wp-env run tests-cli wp option update asizor_test_api_base "http://${gateway}:8787"
+          npx wp-env run cli wp option update asizor_test_api_base "http://${gateway}:8787"
 
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
 
       - name: End-to-end tests
         run: npx playwright test
+
+      # The WordPress test suite reinstalls the tests site's database; e2e uses the development site, so
+      # the order no longer matters, but running it last keeps a failure here from hiding e2e results.
+      - name: Integration tests (WordPress test suite)
+        run: npm run test:integration
 
       - name: Upload test results
         if: failure()

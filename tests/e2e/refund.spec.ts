@@ -29,8 +29,12 @@ test.describe("admin order", () => {
     const row = page.locator("#order_line_items tr.item", { hasText: "Widget" });
     await row.locator("input.refund_order_item_qty").fill("1");
     await row.locator("input.refund_order_item_qty").dispatchEvent("change");
+    // Wait for WooCommerce's refund AJAX call itself: networkidle can settle before it starts on a slow host.
+    const refunded = page.waitForResponse(
+      (r) => r.url().includes("admin-ajax.php") && (r.request().postData() ?? "").includes("woocommerce_refund_line_items"),
+    );
     await page.locator("button.do-manual-refund").click();
-    await page.waitForLoadState("networkidle");
+    expect((await refunded).ok()).toBe(true);
 
     const refunds = await requestUtils.rest({ path: `/wc/v3/orders/${id}/refunds` });
     expect(refunds).toHaveLength(1);

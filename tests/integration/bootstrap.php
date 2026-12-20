@@ -23,9 +23,19 @@ tests_add_filter(
 	'muplugins_loaded',
 	function () use ( $asizor_plugin_dir ) {
 		$plugins = defined( 'WP_PLUGIN_DIR' ) ? WP_PLUGIN_DIR : ABSPATH . 'wp-content/plugins';
-		require_once $plugins . '/woocommerce/woocommerce.php';
+		// wp-env names a zip-installed plugin's folder after the zip (a WooCommerce beta is not in /woocommerce).
+		$woo = glob( $plugins . '/*/woocommerce.php' );
+		if ( empty( $woo ) ) {
+			fwrite( STDERR, "WooCommerce not found under {$plugins}.\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+			exit( 1 );
+		}
+		require_once $woo[0];
 		// Connected to the mock API (no HTTP leaves the process: the tests answer through pre_http_request).
-		require_once $asizor_plugin_dir . '/tests/mu-plugins/asizor-test-config.php';
+		// wp-env maps tests/mu-plugins onto wp-content/mu-plugins, so WordPress core usually loaded this file
+		// already under another path; require_once does not dedupe across paths (a redeclare fatal, exit 255).
+		if ( ! function_exists( 'asizor_test_api_base' ) ) {
+			require_once $asizor_plugin_dir . '/tests/mu-plugins/asizor-test-config.php';
+		}
 		require_once $asizor_plugin_dir . '/asizor-sales-tax.php';
 	}
 );
